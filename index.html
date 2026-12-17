@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MSS Support Portal</title>
+
+  <script src="https://res.cdn.office.net/teams-js/2.59.0/js/MicrosoftTeams.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 90vh;
+      margin: 0;
+    }
+
+    .portal {
+      background: white;
+      padding: 40px;
+      border-radius: 14px;
+      text-align: center;
+      max-width: 420px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      padding: 14px 24px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="portal">
+    <h2>Managed System Solutions</h2>
+    <h3>MSS Support Portal</h3>
+    <p>Access your IT support and helpdesk portal.</p>
+
+    <button id="openPortal">Open Helpdesk Portal</button>
+  </div>
+
+  <script>
+    const portalUrl =
+      "https://mss.mspportal.mspmanager.com/login";
+
+    microsoftTeams.app.initialize()
+      .catch(error => console.log("Teams initialization:", error));
+
+    document.getElementById("openPortal").addEventListener("click", async () => {
+      try {
+        await microsoftTeams.app.openLink(portalUrl);
+      } catch (error) {
+        window.open(portalUrl, "_blank", "noopener");
+      }
+    });
+  </script>
+</body>
+</html>
